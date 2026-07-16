@@ -21,8 +21,14 @@
   transition: none;
 }
 
-.wheel-rim {
+.wheel-bg {
   fill: #111;
+}
+
+/* Aro transparente: deixa ver a camada estática de fatias por baixo
+   e ao mesmo tempo serve de superfície de arrasto para girar */
+.wheel-rim {
+  fill: transparent;
   stroke: #f2f2f2;
   stroke-width: 10;
 }
@@ -76,5 +82,21 @@
 }
 
 .note--selected .note-label {
+  fill: #111;
+}
+
+/* Camada das fatias: gira suavemente ao trocar de modo grego */
+.scale-overlay {
+  transition: transform 0.3s ease-out;
+  pointer-events: none;
+}
+
+/* Notas da escala selecionada: fatia amarela e sigla escura por cima */
+.note-scale-slice {
+  fill: #ffd21f;
+  pointer-events: none;
+}
+
+.note-label--scale {
   fill: #111;
 }

@@ -4,6 +4,8 @@
 
 let ctx = null;
 let master = null;
+let muted = false;
+const MASTER_LEVEL = 0.9;
 const voices = new Map(); // índice da nota -> { oscs, gain }
 
 // Frequência da nota (C3 como base, região confortável para pad)
@@ -22,7 +24,7 @@ function ensureContext() {
     compressor.ratio.value = 6;
 
     master = ctx.createGain();
-    master.gain.value = 0.9;
+    master.gain.value = muted ? 0 : MASTER_LEVEL;
     master.connect(compressor);
     compressor.connect(ctx.destination);
   }
@@ -96,4 +98,14 @@ export function syncPad(selectedIndices) {
 
 export function stopAll() {
   for (const index of [...voices.keys()]) stopVoice(index);
+}
+
+/** Silencia/reativa o som sem parar as vozes (elas continuam "tocando"). */
+export function setMuted(value) {
+  muted = value;
+  if (!ctx || !master) return;
+  const now = ctx.currentTime;
+  master.gain.cancelScheduledValues(now);
+  master.gain.setValueAtTime(master.gain.value, now);
+  master.gain.linearRampToValueAtTime(muted ? 0 : MASTER_LEVEL, now + 0.08);
 }

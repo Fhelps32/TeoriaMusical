@@ -33,6 +33,13 @@ function polar(radius, angleDeg) {
   };
 }
 
+// Caminho SVG da fatia (setor de 30°) da nota i
+function sectorPath(i) {
+  const p1 = polar(OUTER_R, i * SECTOR - 15);
+  const p2 = polar(OUTER_R, i * SECTOR + 15);
+  return `M ${CENTER} ${CENTER} L ${p1.x} ${p1.y} A ${OUTER_R} ${OUTER_R} 0 0 1 ${p2.x} ${p2.y} Z`;
+}
+
 // Ângulo (em graus) do ponteiro em relação ao centro do SVG
 function pointerAngle(event, svg) {
   const rect = svg.getBoundingClientRect();
@@ -41,7 +48,15 @@ function pointerAngle(event, svg) {
   return (Math.atan2(y, x) * 180) / Math.PI;
 }
 
-export default function NoteWheel({ selected, onToggleNote, rotation, onRotate }) {
+export default function NoteWheel({
+  selected,
+  onToggleNote,
+  rotation,
+  onRotate,
+  scaleNotes = new Set(),
+  scaleIntervals = [],
+  overlayRotation = 0,
+}) {
   const svgRef = useRef(null);
   const dragRef = useRef(null);
   const [dragging, setDragging] = useState(false);
@@ -63,12 +78,17 @@ export default function NoteWheel({ selected, onToggleNote, rotation, onRotate }
   function handlePointerMove(e) {
     const drag = dragRef.current;
     if (!drag) return;
+    // Botão já solto (pointerup perdido): encerra o arrasto e encaixa
+    if (e.buttons === 0) {
+      endDrag(false);
+      return;
+    }
     const delta = pointerAngle(e, svgRef.current) - drag.startAngle;
     if (Math.abs(delta) > 4) drag.moved = true;
     if (drag.moved) onRotate(drag.startRotation + delta, false);
   }
 
-  function handlePointerUp() {
+  function endDrag(allowToggle) {
     const drag = dragRef.current;
     dragRef.current = null;
     setDragging(false);
@@ -76,11 +96,15 @@ export default function NoteWheel({ selected, onToggleNote, rotation, onRotate }
     if (drag.moved) {
       // Encaixa na posição de 30° mais próxima
       onRotate(Math.round(rotation / SECTOR) * SECTOR, true);
-    } else if (drag.noteIndex !== null) {
+    } else if (allowToggle && drag.noteIndex !== null) {
       // Gesto sem arrasto sobre uma nota = clique para selecionar.
       // (O evento click nativo não chega na nota por causa do setPointerCapture.)
       onToggleNote(drag.noteIndex);
     }
+  }
+
+  function handlePointerUp() {
+    endDrag(true);
   }
 
   return (
@@ -108,6 +132,23 @@ export default function NoteWheel({ selected, onToggleNote, rotation, onRotate }
           </text>
         );
       })}
+
+      {/* Fundo estático do círculo */}
+      <circle cx={CENTER} cy={CENTER} r={OUTER_R} className="wheel-bg" />
+
+      {/* Camada de fatias amarelas: não gira com a roda, mas pode ser girada
+          de forma independente para alternar entre os modos gregos */}
+      <g
+        className="scale-overlay"
+        style={{
+          transform: `rotate(${overlayRotation}deg)`,
+          transformOrigin: `${CENTER}px ${CENTER}px`,
+        }}
+      >
+        {scaleIntervals.map((interval) => (
+          <path key={interval} d={sectorPath(interval)} className="note-scale-slice" />
+        ))}
+      </g>
 
       {/* Marcador da tônica (triângulo apontando para o setor do topo) */}
       <polygon
@@ -149,6 +190,7 @@ export default function NoteWheel({ selected, onToggleNote, rotation, onRotate }
           const angle = i * SECTOR;
           const pos = polar(NOTE_R, angle);
           const isSelected = selected.includes(i);
+          const inScale = scaleNotes.has(i);
           const isSharp = note.includes('/');
           return (
             <g
@@ -163,7 +205,7 @@ export default function NoteWheel({ selected, onToggleNote, rotation, onRotate }
                 y={pos.y}
                 textAnchor="middle"
                 dominantBaseline="central"
-                className={`note-label${isSharp ? ' note-label--sharp' : ''}`}
+                className={`note-label${isSharp ? ' note-label--sharp' : ''}${inScale && !isSelected ? ' note-label--scale' : ''}`}
                 style={{
                   transform: `rotate(${-rotation}deg)`,
                   transformOrigin: `${pos.x}px ${pos.y}px`,
