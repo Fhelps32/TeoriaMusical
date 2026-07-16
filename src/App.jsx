@@ -3,17 +3,16 @@ import NoteWheel from './components/NoteWheel';
 import GuitarChord from './components/GuitarChord';
 import PianoChord from './components/PianoChord';
 import { identifyChord, displayNote } from './utils/chords';
-import { SCALES } from './utils/scales';
+import { SCALES, DIATONIC_MODES, JONIO_INTERVALS } from './utils/scales';
 import { syncPad, stopAll, setMuted } from './utils/padSynth';
 import './App.css';
 
 const SECTOR = 30;
 
-// Modos gregos = rotações do padrão maior. O offset é o grau do padrão
-// que fica na tônica (em semitons); a ordem segue o giro do overlay.
-const MODE_CYCLE = ['maior', 'dorico', 'frigio', 'lidio', 'mixolidio', 'menor', 'locrio'];
-const MODE_OFFSETS = { maior: 0, dorico: 2, frigio: 4, lidio: 5, mixolidio: 7, menor: 9, locrio: 11 };
-const MAJOR_INTERVALS = [0, 2, 4, 5, 7, 9, 11];
+// Modos gregos = rotações do padrão maior (ver utils/scales.js)
+const MODE_CYCLE = DIATONIC_MODES.map((m) => m.id);
+const MODE_OFFSETS = Object.fromEntries(DIATONIC_MODES.map((m) => [m.id, m.shift]));
+const MAJOR_INTERVALS = JONIO_INTERVALS;
 
 export default function App() {
   const [selected, setSelected] = useState([]);

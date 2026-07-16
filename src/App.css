@@ -46,6 +46,37 @@
   border-color: #ffd21f;
 }
 
+.mode-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mode-btn {
+  width: 38px;
+  height: 38px;
+  border: 2px solid #ffd21f;
+  border-radius: 50%;
+  background: transparent;
+  color: #ffd21f;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.mode-btn:hover {
+  background: #ffd21f;
+  color: #111;
+}
+
+.mode-label {
+  color: #ffd21f;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
 .main-area {
   display: flex;
   align-items: center;
