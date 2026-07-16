@@ -1,0 +1,114 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 16px 48px;
+}
+
+.app-header {
+  text-align: center;
+}
+
+.app-header h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.app-header p {
+  color: #a5a5a5;
+  font-size: 0.95rem;
+}
+
+.main-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* Em telas estreitas, o círculo vem primeiro e os diagramas ficam embaixo */
+@media (max-width: 1080px) {
+  .main-area {
+    flex-direction: column;
+  }
+
+  .main-area > .note-wheel,
+  .main-area > svg {
+    order: -1;
+  }
+}
+
+.wheel-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.rotate-btn {
+  width: 48px;
+  height: 48px;
+  border: 2px solid #f2f2f2;
+  border-radius: 50%;
+  background: transparent;
+  color: #f2f2f2;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.rotate-btn:hover {
+  background: #f2f2f2;
+  color: #111;
+}
+
+.tonic-info {
+  font-size: 1.05rem;
+  min-width: 110px;
+  text-align: center;
+}
+
+.chord-result {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 130px;
+}
+
+.chord-name {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.chord-detail {
+  color: #a5a5a5;
+  font-size: 0.95rem;
+}
+
+.clear-btn {
+  margin-top: 6px;
+  padding: 8px 20px;
+  border: 2px solid #f2f2f2;
+  border-radius: 999px;
+  background: transparent;
+  color: #f2f2f2;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.clear-btn:hover {
+  background: #f2f2f2;
+  color: #111;
+}

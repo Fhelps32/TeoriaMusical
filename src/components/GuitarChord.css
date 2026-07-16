@@ -1,0 +1,64 @@
+.chord-panel {
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.chord-panel-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 2px solid #f2f2f2;
+  padding-bottom: 4px;
+}
+
+.chord-panel-empty {
+  color: #777;
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 40px 12px;
+}
+
+.guitar-diagram {
+  width: 100%;
+  height: auto;
+}
+
+.gd-nut {
+  fill: #f2f2f2;
+}
+
+.gd-fret {
+  stroke: #f2f2f2;
+  stroke-width: 1.5;
+}
+
+.gd-string {
+  stroke: #f2f2f2;
+  stroke-width: 1.5;
+}
+
+.gd-dot {
+  fill: #f2f2f2;
+}
+
+.gd-open-circle {
+  fill: none;
+  stroke: #f2f2f2;
+  stroke-width: 2;
+}
+
+.gd-open-mark {
+  fill: #999;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.gd-fret-number {
+  fill: #f2f2f2;
+  font-size: 16px;
+  font-weight: 700;
+}
